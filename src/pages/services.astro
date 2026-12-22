@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+const services = [
+  { name: "12hr Unarmed Guard", price: "$650 / month", desc: "Trained day or night guard for homes, complexes, offices, and retail access control." },
+  { name: "12hr Armed Guard", price: "$1,200 / month", desc: "Licensed armed officer ideal for high-value commercial premises, warehouses, and cash points." },
+  { name: "Guard + K9 Dog Unit", price: "$1,250 / month", desc: "Dedicated handler and trained patrol dog for large residential estates, farms, and industrial yards." },
+  { name: "VIP Close Protection", price: "From $350 / day", desc: "Discreet bodyguard services for executives, visiting delegates, events, and secure escorts." },
+  { name: "Home CCTV Kit (4 Cameras)", price: "$320 once-off", desc: "Includes 4 HD cameras, DVR/NVR, cabling, installation, and mobile viewing setup." },
+  { name: "Commercial CCTV (8 Cameras)", price: "$680 once-off", desc: "Full 8-camera business setup with night vision, recording storage, and remote monitoring." },
+];
+---
+<Layout title="Services & Pricing">
+  <section style="background: var(--navy); color: #fff; padding: 3rem 0;">
+    <div class="container">
+      <h1 style="font-size: 2.2rem;">Services &amp; Indicative USD Pricing</h1>
+      <p style="color: #CBD5E1; margin-top: 0.4rem;">Competitive protection packages for homes and businesses across Zimbabwe. <em>(Demo rates — customizable upon final review.)</em></p>
+    </div>
+  </section>
+
+  <section class="container" style="padding: 3rem 1.25rem;">
+    <div class="grid">
+      {services.map((s) => (
+        <div class="card">
+          <h3>{s.name}</h3>
+          <div class="price">{s.price}</div>
+          <p>{s.desc}</p>
+          <a href="/quote" class="btn" style="margin-top: 1rem; font-size: 0.9rem;">Request Quote</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <style>
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid var(--orange);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .card h3 { color: var(--navy); }
+    .price { font-size: 1.4rem; font-weight: 800; color: var(--orange-dark); margin: 0.4rem 0 0.75rem; }
+    .card p { color: #475569; font-size: 0.95rem; flex: 1; }
+  </style>
+</Layout>
