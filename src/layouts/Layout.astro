@@ -1,0 +1,312 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Citiguard Log</title>
+    <style is:global>
+      :root {
+        --navy: #0B1F3A;
+        --navy-light: #152E52;
+        --orange: #F97316;
+        --orange-dark: #EA580C;
+        --grey: #64748B;
+        --grey-bg: #F1F5F9;
+        --white: #FFFFFF;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1E293B;
+        background: var(--white);
+        line-height: 1.6;
+      }
+      a { text-decoration: none; color: inherit; }
+      .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* Navbar */
+      header {
+        background: var(--navy);
+        color: var(--white);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 3px solid var(--orange);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: 0.03em;
+      }
+      .brand span { color: var(--orange); }
+      nav { display: flex; gap: 1.5rem; align-items: center; }
+      nav a { font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+      nav a:hover { color: var(--orange); }
+      .btn {
+        display: inline-block;
+        background: var(--orange);
+        color: var(--white);
+        padding: 0.65rem 1.25rem;
+        border-radius: 6px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn:hover { background: var(--orange-dark); }
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--white);
+        color: var(--white);
+      }
+      .btn-outline:hover { background: var(--white); color: var(--navy); }
+
+      /* Footer */
+      footer {
+        background: var(--navy);
+        color: #CBD5E1;
+        padding: 2.5rem 0;
+        margin-top: 4rem;
+        font-size: 0.9rem;
+        border-top: 3px solid var(--orange);
+      }
+      footer .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      /* Chatbot Widget */
+      #chat-toggle {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--orange);
+        color: var(--white);
+        border: none;
+        border-radius: 999px;
+        padding: 0.85rem 1.2rem;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        cursor: pointer;
+        z-index: 100;
+      }
+      #chat-box {
+        display: none;
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        width: 320px;
+        max-width: calc(100vw - 40px);
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        overflow: hidden;
+        z-index: 100;
+        border: 1px solid #CBD5E1;
+      }
+      #chat-box.open { display: flex; flex-direction: column; }
+      .chat-header {
+        background: var(--navy);
+        color: var(--white);
+        padding: 0.85rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+      }
+      .chat-messages {
+        padding: 1rem;
+        height: 230px;
+        overflow-y: auto;
+        background: var(--grey-bg);
+        font-size: 0.88rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .msg-bot, .msg-user {
+        padding: 0.55rem 0.75rem;
+        border-radius: 8px;
+        max-width: 85%;
+      }
+      .msg-bot { background: var(--white); color: #1E293B; align-self: flex-start; border: 1px solid #E2E8F0; }
+      .msg-user { background: var(--navy); color: var(--white); align-self: flex-end; }
+      .chat-quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0.5rem 0.75rem;
+        background: var(--white);
+        border-top: 1px solid #E2E8F0;
+      }
+      .chat-quick button {
+        font-size: 0.75rem;
+        background: var(--grey-bg);
+        border: 1px solid #CBD5E1;
+        border-radius: 999px;
+        padding: 0.25rem 0.6rem;
+        cursor: pointer;
+        color: var(--navy);
+      }
+      .chat-quick button:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+      .chat-input {
+        display: flex;
+        border-top: 1px solid #E2E8F0;
+      }
+      .chat-input input {
+        flex: 1;
+        border: none;
+        padding: 0.65rem 0.75rem;
+        font-size: 0.88rem;
+        outline: none;
+      }
+      .chat-input button {
+        background: var(--navy);
+        color: var(--white);
+        border: none;
+        padding: 0 1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      @media (max-width: 640px) {
+        nav { gap: 0.9rem; font-size: 0.85rem; }
+        .nav-cta { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-inner">
+        <a href="/" class="brand" aria-label="Citiguard Log Home">
+          <!-- Custom SVG Logo (Navy, Orange, Grey) -->
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L8 14V30C8 46 18.4 56.8 32 60C45.6 56.8 56 46 56 30V14L32 4Z" fill="#152E52" stroke="#F97316" stroke-width="4"/>
+            <path d="M32 12L15 19V30C15 41.5 22.3 49.4 32 52C41.7 49.4 49 41.5 49 30V19L32 12Z" fill="#0B1F3A"/>
+            <text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="18">CG</text>
+            <circle cx="32" cy="18" r="3" fill="#F97316"/>
+          </svg>
+          <div>CITIGUARD <span>LOG</span></div>
+        </a>
+        <nav>
+          <a href="/">Home</a>
+          <a href="/services">Services</a>
+          <a href="/quote" class="btn nav-cta">Get a Quote</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        <div>
+          <strong style="color:#fff;">Citiguard Log Security Services</strong><br />
+          Residential &amp; Commercial Protection · Zimbabwe
+        </div>
+        <div>
+          24/7 Dispatch (Demo): +263 77 000 0000<br />
+          All pricing displayed in USD.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Demo Chatbot -->
+    <button id="chat-toggle" type="button">Ask Citiguard</button>
+    <div id="chat-box" aria-live="polite">
+      <div class="chat-header">
+        <span>Citiguard Assistant (Demo)</span>
+        <button id="chat-close" type="button" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">×</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg-bot">Hi! I'm the Citiguard Log assistant. Ask me about our guards, K9 units, armed response, CCTV, or USD pricing.</div>
+      </div>
+      <div class="chat-quick">
+        <button type="button" data-q="prices">Prices</button>
+        <button type="button" data-q="k9 dogs">K9 &amp; Guards</button>
+        <button type="button" data-q="cctv">CCTV</button>
+        <button type="button" data-q="quote">Get a Quote</button>
+      </div>
+      <form class="chat-input" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Type a question..." />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <script is:inline>
+      const toggle = document.getElementById('chat-toggle');
+      const box = document.getElementById('chat-box');
+      const closeBtn = document.getElementById('chat-close');
+      const msgs = document.getElementById('chat-messages');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+
+      toggle.addEventListener('click', () => box.classList.toggle('open'));
+      closeBtn.addEventListener('click', () => box.classList.remove('open'));
+
+      function reply(text) {
+        const q = text.toLowerCase();
+        if (q.includes('price') || q.includes('cost') || q.includes('usd') || q.includes('how much')) {
+          return 'Demo USD rates start at $650/mo (12hr unarmed guard), $1,200/mo (armed guard), $1,250/mo (guard + K9), and $320 once-off for a 4-camera CCTV kit.';
+        }
+        if (q.includes('k9') || q.includes('dog')) {
+          return 'Yes! We supply trained handler + K9 security dog teams for homes, farms, and warehouses across Zimbabwe.';
+        }
+        if (q.includes('gun') || q.includes('arm') || q.includes('bodyguard') || q.includes('vip')) {
+          return 'We offer licensed armed guards for commercial sites and VIP close protection (bodyguards) starting from $350/day.';
+        }
+        if (q.includes('cctv') || q.includes('camera')) {
+          return 'We install both 4-camera home CCTV kits ($320) and 8-camera commercial NVR systems ($680) with mobile phone viewing.';
+        }
+        if (q.includes('quote') || q.includes('contact') || q.includes('book')) {
+          return 'Head over to the Get a Quote page to estimate your package and send us a request—we respond fast!';
+        }
+        return 'Thanks for reaching out! This is a quick demo assistant. Ask about prices, K9 units, armed guards, CCTV, or visit our Get a Quote page.';
+      }
+
+      function addMsg(text, cls) {
+        const div = document.createElement('div');
+        div.className = cls;
+        div.textContent = text;
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        addMsg(text, 'msg-user');
+        input.value = '';
+        setTimeout(() => addMsg(reply(text), 'msg-bot'), 250);
+      });
+
+      document.querySelectorAll('.chat-quick button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-q');
+          addMsg(btn.textContent, 'msg-user');
+          setTimeout(() => addMsg(reply(text), 'msg-bot'), 250);
+        });
+      });
+    </script>
+  </body>
+</html>
