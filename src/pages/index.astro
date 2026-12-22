@@ -1,0 +1,131 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Home & Commercial Security in Zimbabwe">
+  <section class="hero">
+    <div class="slides">
+      <div class="slide active" style="background-image: linear-gradient(rgba(11,31,58,0.72), rgba(11,31,58,0.72)), url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1400&q=80');">
+        <div class="container hero-content">
+          <span class="tag">ZIMBABWE · 24/7 PROTECTION</span>
+          <h1>Total Home &amp; Commercial Security</h1>
+          <p>Trained guards, armed response, K9 units, VIP bodyguards, and HD CCTV systems priced transparently in USD.</p>
+          <div class="hero-actions">
+            <a href="/quote" class="btn">Get a Free Quote</a>
+            <a href="/services" class="btn btn-outline">View Services &amp; Prices</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image: linear-gradient(rgba(11,31,58,0.72), rgba(11,31,58,0.72)), url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1400&q=80');">
+        <div class="container hero-content">
+          <span class="tag">K9 PATROL &amp; ARMED UNITS</span>
+          <h1>Visible Deterrence That Never Sleeps</h1>
+          <p>Handler-led K9 security teams and licensed armed personnel protecting estates, warehouses, and retail hubs.</p>
+          <div class="hero-actions">
+            <a href="/quote" class="btn">Request K9 / Armed Team</a>
+            <a href="/services" class="btn btn-outline">Compare Packages</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image: linear-gradient(rgba(11,31,58,0.72), rgba(11,31,58,0.72)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=80');">
+        <div class="container hero-content">
+          <span class="tag">TRUSTED BY FAMILIES &amp; BUSINESSES</span>
+          <h1>VIP Close Protection &amp; Smart Monitoring</h1>
+          <p>Discreet bodyguards for executives alongside remote-view CCTV installations built for homes and offices.</p>
+          <div class="hero-actions">
+            <a href="/quote" class="btn">Book a Consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dots">
+      <button class="dot active" aria-label="Slide 1"></button>
+      <button class="dot" aria-label="Slide 2"></button>
+      <button class="dot" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <section class="container" style="padding: 3.5rem 1.25rem;">
+    <h2 style="color: var(--navy); text-align: center; margin-bottom: 0.5rem;">Complete Security Under One Roof</h2>
+    <p style="text-align: center; color: var(--grey); margin-bottom: 2.25rem;">From private residences to industrial sites across Zimbabwe.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Guarding &amp; Armed Response</h3>
+        <p>Vetted 12hr/24hr day and night guards, plus licensed armed officers for high-risk commercial sites.</p>
+      </div>
+      <div class="card">
+        <h3>K9 Dog Units</h3>
+        <p>Trained patrol dogs paired with experienced handlers for perimeter sweeps, farms, and estates.</p>
+      </div>
+      <div class="card">
+        <h3>VIP Bodyguards</h3>
+        <p>Close protection officers for executives, public figures, events, and secure transit escorts.</p>
+      </div>
+      <div class="card">
+        <h3>CCTV &amp; Surveillance</h3>
+        <p>4-camera home kits and 8-camera commercial NVR systems with mobile app monitoring.</p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .hero { position: relative; height: 480px; overflow: hidden; }
+    .slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      display: flex; align-items: center;
+      opacity: 0; transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; }
+    .hero-content { color: #fff; max-width: 680px; }
+    .tag {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-content h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 0.85rem; }
+    .hero-content p { font-size: 1.1rem; color: #E2E8F0; margin-bottom: 1.5rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .dots {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 0.5rem; z-index: 10;
+    }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid #fff; background: transparent; cursor: pointer;
+    }
+    .dot.active { background: var(--orange); border-color: var(--orange); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--grey-bg);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-top: 4px solid var(--orange);
+    }
+    .card h3 { color: var(--navy); margin-bottom: 0.5rem; }
+    .card p { color: #475569; font-size: 0.95rem; }
+  </style>
+
+  <script is:inline>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let idx = 0;
+    function show(i) {
+      slides.forEach((s, n) => s.classList.toggle('active', n === i));
+      dots.forEach((d, n) => d.classList.toggle('active', n === i));
+      idx = i;
+    }
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    setInterval(() => show((idx + 1) % slides.length), 5000);
+  </script>
+</Layout>
