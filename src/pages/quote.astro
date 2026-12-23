@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Get a Quote">
+  <section style="background: var(--navy); color: #fff; padding: 3rem 0;">
+    <div class="container">
+      <h1 style="font-size: 2.2rem;">Get a Quote (USD)</h1>
+      <p style="color: #CBD5E1; margin-top: 0.4rem;">Choose a service for an instant demo estimate, then submit your details below.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding: 3rem 1.25rem; max-width: 720px;">
+    <form action="https://api.web3forms.com/submit" method="POST" class="quote-form">
+      <!-- Replace with your personal Web3Forms key for the demo -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="subject" value="New Citiguard Log Demo Quote Request" />
+
+      <label>Property Type
+        <select name="property_type" required>
+          <option value="Home / Residential">Home / Residential</option>
+          <option value="Commercial / Business">Commercial / Business</option>
+          <option value="VIP / Event Protection">VIP / Event Protection</option>
+        </select>
+      </label>
+
+      <label>Primary Service
+        <select id="service-select" name="service" required>
+          <option value="12hr Unarmed Guard" data-price="650" data-unit="/month">12hr Unarmed Guard ($650/mo)</option>
+          <option value="12hr Armed Guard" data-price="1200" data-unit="/month">12hr Armed Guard ($1,200/mo)</option>
+          <option value="Guard + K9 Dog Unit" data-price="1250" data-unit="/month">Guard + K9 Dog Unit ($1,250/mo)</option>
+          <option value="VIP Bodyguard" data-price="350" data-unit="/day">VIP Close Protection ($350/day)</option>
+          <option value="Home CCTV (4 Cameras)" data-price="320" data-unit=" once-off">Home CCTV – 4 Cameras ($320 once-off)</option>
+          <option value="Commercial CCTV (8 Cameras)" data-price="680" data-unit=" once-off">Commercial CCTV – 8 Cameras ($680 once-off)</option>
+        </select>
+      </label>
+
+      <div class="estimate-box">
+        Estimated Rate: <strong id="estimate-out">$650/month USD</strong>
+      </div>
+
+      <label>Full Name
+        <input type="text" name="name" required placeholder="e.g. Tatenda Moyo" />
+      </label>
+
+      <label>Email Address
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </label>
+
+      <label>Phone / WhatsApp
+        <input type="tel" name="phone" required placeholder="+263 77 ..." />
+      </label>
+
+      <label>Location / Notes
+        <textarea name="notes" rows="3" placeholder="Suburb/city, number of guards or cameras needed..."></textarea>
+      </label>
+
+      <button type="submit" class="btn" style="width: 100%; font-size: 1rem;">Request Demo Quote</button>
+    </form>
+  </section>
+
+  <style>
+    .quote-form {
+      background: var(--grey-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      border-top: 4px solid var(--orange);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+    input, select, textarea {
+      padding: 0.7rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .estimate-box {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .estimate-box strong { color: var(--orange); }
+  </style>
+
+  <script is:inline>
+    const sel = document.getElementById('service-select');
+    const out = document.getElementById('estimate-out');
+    sel.addEventListener('change', () => {
+      const opt = sel.options[sel.selectedIndex];
+      out.textContent = `$${opt.dataset.price}${opt.dataset.unit} USD`;
+    });
+  </script>
+</Layout>
